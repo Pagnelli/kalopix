@@ -5,6 +5,12 @@ estime les portions et calcule les calories. **Tout se passe sur le téléphone*
 
 Site et téléchargement : <https://kalopix.agnelli.org>
 
+<p align="center">
+  <img src="site/captures/journee.webp" width="230" alt="Écran du jour">
+  <img src="site/captures/analyse.webp" width="230" alt="Analyse d'une assiette">
+  <img src="site/captures/mascottes.webp" width="230" alt="Thèmes et mascottes">
+</p>
+
 ## Ce que fait l'application
 
 - **Quatre façons d'entrer un repas** : photo, photo de la galerie (l'heure de la prise de vue devient l'heure

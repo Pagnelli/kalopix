@@ -45,6 +45,27 @@
   .macro i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-bottom: 4px; }
   .note { background: var(--vert-pale); border: 2px solid var(--vert); border-radius: 22px; padding: 18px 22px; margin-top: 16px; }
   h3 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte2); margin: 48px 0 12px; }
+  .telephones { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 44px 0 8px; }
+  .telephone { background: #1D1A22; padding: 9px; border-radius: 34px; box-shadow: 0 18px 40px rgba(60, 20, 70, .18); }
+  .telephone img { display: block; width: 100%; border-radius: 26px; }
+  .telephones .telephone { width: 30%; max-width: 250px; }
+  .telephones .telephone.centre { width: 34%; max-width: 280px; transform: translateY(-14px); }
+  .galerie { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; }
+  .galerie figure { flex: 0 0 210px; margin: 0; scroll-snap-align: start; }
+  .galerie .telephone { border-radius: 28px; padding: 7px; }
+  .galerie .telephone img { border-radius: 22px; }
+  .galerie figcaption { font-size: 14px; color: var(--texte2); text-align: center; margin-top: 10px; }
+  .galerie figcaption b { display: block; color: var(--texte); font-size: 15px; }
+  .libre { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; background: #1D1A22; color: #F2EEF4;
+    border-radius: 24px; padding: 26px 28px; margin-top: 16px; }
+  .libre .symbole { flex: none; width: 64px; height: 64px; border-radius: 18px; background: var(--vert); display: grid; place-items: center;
+    font: 900 26px ui-monospace, Consolas, monospace; color: #fff; }
+  .libre h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+  .libre p { margin: 0; color: #CFC6D6; font-size: 15px; }
+  .libre .texte { flex: 1 1 320px; }
+  .libre .licence { display: inline-block; margin-top: 10px; background: rgba(255,255,255,.1); border-radius: 10px; padding: 3px 10px; font-size: 13px; font-weight: 700; }
+  .libre .bouton { background: #fff; color: #1D1A22; box-shadow: 0 5px 0 #CFC6D6; }
+  @media (max-width: 640px) { .telephones .telephone:not(.centre) { display: none; } .telephones .telephone.centre { width: 72%; } }
   footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--texte2); }
   footer a { color: var(--texte2); }
 </style>
@@ -63,24 +84,47 @@
       Tout se passe sur votre téléphone : vos photos ne le quittent jamais.</p>
     <a class="bouton" id="telecharger" href="apk/">Télécharger pour Android</a>
     <div class="version" id="version">Application Android, téléphone récent conseillé</div>
+    <div class="telephones">
+      <div class="telephone"><img src="captures/analyse.webp" alt="Analyse d'une assiette : chaque aliment avec ses grammes et ses calories"></div>
+      <div class="telephone centre"><img src="captures/journee.webp" alt="Écran du jour : anneau des calories et nutriments"></div>
+      <div class="telephone"><img src="captures/sombre.webp" alt="Écran du jour en thème sombre"></div>
+    </div>
   </header>
 
   <div class="grille">
     <div class="carte">
       <div class="pastille" style="background: var(--vert)">1</div>
-      <h2>Une photo suffit</h2>
-      <p>Prenez votre assiette en photo, ou choisissez une photo de midi le soir venu : l'heure du repas est reprise de la photo.</p>
+      <h2>Photo, galerie ou dictée</h2>
+      <p>Prenez votre assiette en photo, choisissez la photo de midi le soir venu, ou dites simplement « ce midi, des lentilles et deux saucisses ».</p>
     </div>
     <div class="carte">
       <div class="pastille" style="background: var(--rose)">2</div>
       <h2>L'IA reconnaît le plat</h2>
-      <p>Gemma 4, un modèle d'intelligence artificielle installé sur le téléphone, liste les aliments et estime leur poids en quelques secondes.</p>
+      <p>Gemma 4, un modèle d'intelligence artificielle installé sur le téléphone, liste les aliments et estime leur poids en quelques secondes, sans connexion.</p>
     </div>
     <div class="carte">
       <div class="pastille" style="background: var(--lipides)">3</div>
       <h2>Vous ajustez d'un geste</h2>
       <p>Un curseur par aliment pour corriger les grammes. Les calories viennent de la table officielle CIQUAL de l'ANSES.</p>
     </div>
+  </div>
+
+  <h3>En images</h3>
+  <div class="galerie">
+    <figure><div class="telephone"><img src="captures/bienvenue.webp" alt="Écran de bienvenue" loading="lazy"></div>
+      <figcaption><b>Bienvenue</b>Prénom, poids, objectif : on fait connaissance.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/journee.webp" alt="Écran du jour" loading="lazy"></div>
+      <figcaption><b>Votre journée</b>Calories et nutriments face à vos cibles.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/analyse.webp" alt="Analyse d'une assiette" loading="lazy"></div>
+      <figcaption><b>Votre assiette</b>Un curseur par aliment pour ajuster les grammes.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/recherche.webp" alt="Recherche d'un aliment" loading="lazy"></div>
+      <figcaption><b>3 341 aliments</b>La table CIQUAL, et le code-barres des produits emballés.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/mascottes.webp" alt="Choix du thème et de la mascotte" loading="lazy"></div>
+      <figcaption><b>À votre goût</b>Thème Girly ou Sombre, dix mascottes.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/modeles.webp" alt="Choix du modèle d'intelligence artificielle" loading="lazy"></div>
+      <figcaption><b>Votre modèle</b>Gemma 4 E4B, plus précis, ou E2B, plus rapide.</figcaption></figure>
+    <figure><div class="telephone"><img src="captures/sombre.webp" alt="Thème sombre" loading="lazy"></div>
+      <figcaption><b>Thème sombre</b>Pour le soir, sans éblouir.</figcaption></figure>
   </div>
 
   <h3>Votre journée en un coup d'œil</h3>
@@ -113,13 +157,33 @@
       <p>Une pesée quand vous voulez : la courbe montre le chemin parcouru et ce qu'il reste jusqu'à votre objectif.</p>
     </div>
     <div class="carte">
-      <h2>Mes assiettes</h2>
-      <p>Un plat déjà mangé ? Reprenez-le d'un geste, avec ses aliments et ses grammes, même sans nouvelle photo.</p>
+      <h2>Mes assiettes et mes recettes</h2>
+      <p>Un plat déjà mangé ? Reprenez-le d'un geste. Gardez vos plats maison comme recettes, avec leurs aliments et leurs grammes.</p>
+    </div>
+    <div class="carte">
+      <h2>Code-barres</h2>
+      <p>Pour un produit emballé, scannez le code-barres : les valeurs de l'étiquette arrivent d'Open Food Facts.</p>
+    </div>
+    <div class="carte">
+      <h2>Vos données restent chez vous</h2>
+      <p>Photos, repas, pesées : tout reste sur le téléphone. Pas de compte, pas d'abonnement, pas de publicité.</p>
     </div>
     <div class="carte">
       <h2>Votre mascotte</h2>
       <p>Fraise, avocat, carotte, brocoli… Dix compagnons souriants au choix, et deux thèmes : Girly ou Sombre.</p>
     </div>
+  </div>
+
+  <h3>Logiciel libre</h3>
+  <div class="libre">
+    <div class="symbole" aria-hidden="true">&lt;/&gt;</div>
+    <div class="texte">
+      <h2>Le code est ouvert, sur GitHub</h2>
+      <p>KaloPix est un logiciel libre : chacun peut lire le code, le compiler, l'améliorer et le partager.
+        Les données qu'il utilise sont ouvertes elles aussi : table CIQUAL de l'ANSES, Open Food Facts, modèles Gemma.</p>
+      <span class="licence">Licence MIT</span>
+    </div>
+    <a class="bouton" href="https://github.com/Pagnelli/kalopix" rel="noopener">Voir le code</a>
   </div>
 
   <h3>Installer</h3>
@@ -128,14 +192,15 @@
       <li>Touchez « Télécharger pour Android » depuis votre téléphone.</li>
       <li>Ouvrez le fichier téléchargé et autorisez l'installation si Android le demande.</li>
       <li>Au premier lancement, présentez-vous : prénom, poids, objectif, mascotte.</li>
-      <li>Dans le profil, ouvrez les réglages et installez le modèle d'IA (3,7 Go, en Wi-Fi).</li>
+      <li>Installez le modèle d'IA depuis la carte de l'écran du jour (2,6 ou 3,7 Go, en Wi-Fi) : une seule fois.</li>
     </ol>
   </div>
   <div class="note">Les mises à jour arrivent toutes seules : l'application vérifie ce site et propose la nouvelle version d'un geste.</div>
 
   <footer>
     KaloPix · estimations indicatives, qui ne remplacent pas l'avis d'un professionnel de santé.<br>
-    Calories : table CIQUAL 2025 de l'ANSES (licence CC BY 4.0). Modèle : Gemma 4 E4B (Apache 2.0).
+    Calories : table CIQUAL 2025 de l'ANSES (licence CC BY 4.0). Modèles : Gemma 4 E4B et E2B (Apache 2.0).
+    Produits emballés : Open Food Facts (ODbL). Code source : <a href="https://github.com/Pagnelli/kalopix">github.com/Pagnelli/kalopix</a> (licence MIT).
   </footer>
 </main>
 <script>

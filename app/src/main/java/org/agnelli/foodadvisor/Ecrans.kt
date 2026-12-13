@@ -410,6 +410,10 @@ fun EcranChoix(
     val p = LocalPalette.current
     var requete by remember { mutableStateOf(depart) }
     val resultats = remember(requete) { chercher(requete) }
+    // à chaque nouvelle recherche, la liste revient en haut : sinon elle reste accrochée
+    // au premier résultat de la recherche précédente et cache le meilleur
+    val defilement = androidx.compose.foundation.lazy.rememberLazyListState()
+    androidx.compose.runtime.LaunchedEffect(resultats) { defilement.scrollToItem(0) }
     Column(Modifier.fillMaxSize().background(p.fond).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(surRetour) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = p.accent) }
@@ -434,7 +438,7 @@ fun EcranChoix(
             "Table CIQUAL 2025 de l'ANSES · calories pour 100 g", color = p.texte2, fontSize = 12.sp,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
         )
-        LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp), state = defilement, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(resultats, key = { it.code }) { a ->
                 Row(
                     Modifier
