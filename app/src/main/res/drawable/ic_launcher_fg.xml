@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône : la mascotte orange, dans la zone sûre de l'icône adaptative (66 dp sur 108). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/mascotte_orange"
+    android:insetLeft="20dp"
+    android:insetTop="18dp"
+    android:insetRight="20dp"
+    android:insetBottom="22dp" />

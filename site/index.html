@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaloPix · Photographiez votre assiette</title>
+<meta name="description" content="KaloPix reconnaît les aliments de votre assiette sur la photo et estime les calories, entièrement sur le téléphone.">
+<link rel="icon" href="img/mascotte_orange.webp">
+<style>
+  :root {
+    --fond: #F7F1F8; --carte: #FFFFFF; --bord: #EDE2EE; --texte: #1D1A22; --texte2: #8C8495;
+    --vert: #58CC02; --vert-fonce: #46A302; --vert-pale: #E9F8DC; --rose: #FF4F93; --rose-pale: #FFE4EF;
+    --glucides: #F0A23C; --proteines: #E85D86; --lipides: #8A5CC9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { text-align: center; padding: 24px 0 8px; }
+  .mascottes { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .mascottes img { width: 64px; height: 64px; transition: transform .2s; }
+  .mascottes img:hover { transform: translateY(-6px) rotate(-6deg); }
+  h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.05; margin: 0; font-weight: 900; letter-spacing: -1px; }
+  h1 span { color: var(--vert); }
+  .accroche { font-size: 19px; color: var(--texte2); max-width: 620px; margin: 16px auto 28px; }
+  .bouton { display: inline-flex; align-items: center; gap: 10px; background: var(--vert); color: #fff; text-decoration: none;
+    font-weight: 900; letter-spacing: 1px; text-transform: uppercase; padding: 16px 30px; border-radius: 18px;
+    box-shadow: 0 5px 0 var(--vert-fonce); transition: transform .1s, box-shadow .1s; }
+  .bouton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--vert-fonce); }
+  .version { margin-top: 12px; font-size: 14px; color: var(--texte2); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 48px; }
+  .carte { background: var(--carte); border: 2px solid var(--bord); border-radius: 22px; padding: 22px; }
+  .carte h2 { font-size: 19px; margin: 10px 0 6px; font-weight: 800; }
+  .carte p { margin: 0; color: var(--texte2); font-size: 15px; }
+  .pastille { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; font-weight: 900; color: #fff; }
+  .etapes { counter-reset: e; list-style: none; padding: 0; margin: 0; }
+  .etapes li { counter-increment: e; position: relative; padding: 14px 0 14px 54px; border-top: 2px solid var(--bord); }
+  .etapes li:first-child { border-top: 0; }
+  .etapes li::before { content: counter(e); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--rose-pale); color: var(--rose); font-weight: 900; display: grid; place-items: center; }
+  .anneau { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .anneau svg { flex: none; }
+  .macros { display: flex; gap: 10px; flex-wrap: wrap; }
+  .macro { border: 2px solid var(--bord); border-radius: 16px; padding: 10px 14px; text-align: center; min-width: 92px; }
+  .macro b { display: block; font-size: 20px; }
+  .macro i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-bottom: 4px; }
+  .note { background: var(--vert-pale); border: 2px solid var(--vert); border-radius: 22px; padding: 18px 22px; margin-top: 16px; }
+  h3 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte2); margin: 48px 0 12px; }
+  footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--texte2); }
+  footer a { color: var(--texte2); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mascottes" aria-hidden="true">
+      <img src="img/mascotte_fraise.webp" alt=""><img src="img/mascotte_avocat.webp" alt=""><img src="img/mascotte_pomme.webp" alt="">
+      <img src="img/mascotte_banane.webp" alt=""><img src="img/mascotte_orange.webp" alt=""><img src="img/mascotte_citron.webp" alt="">
+      <img src="img/mascotte_poire.webp" alt=""><img src="img/mascotte_tomate.webp" alt=""><img src="img/mascotte_carotte.webp" alt="">
+      <img src="img/mascotte_brocoli.webp" alt="">
+    </div>
+    <h1>Photographiez,<br><span>on compte pour vous</span></h1>
+    <p class="accroche">KaloPix reconnaît les aliments de votre assiette, estime les portions et calcule les calories.
+      Tout se passe sur votre téléphone : vos photos ne le quittent jamais.</p>
+    <a class="bouton" id="telecharger" href="apk/">Télécharger pour Android</a>
+    <div class="version" id="version">Application Android, téléphone récent conseillé</div>
+  </header>
+
+  <div class="grille">
+    <div class="carte">
+      <div class="pastille" style="background: var(--vert)">1</div>
+      <h2>Une photo suffit</h2>
+      <p>Prenez votre assiette en photo, ou choisissez une photo de midi le soir venu : l'heure du repas est reprise de la photo.</p>
+    </div>
+    <div class="carte">
+      <div class="pastille" style="background: var(--rose)">2</div>
+      <h2>L'IA reconnaît le plat</h2>
+      <p>Gemma 4, un modèle d'intelligence artificielle installé sur le téléphone, liste les aliments et estime leur poids en quelques secondes.</p>
+    </div>
+    <div class="carte">
+      <div class="pastille" style="background: var(--lipides)">3</div>
+      <h2>Vous ajustez d'un geste</h2>
+      <p>Un curseur par aliment pour corriger les grammes. Les calories viennent de la table officielle CIQUAL de l'ANSES.</p>
+    </div>
+  </div>
+
+  <h3>Votre journée en un coup d'œil</h3>
+  <div class="carte anneau">
+    <svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Anneau des calories du jour">
+      <circle cx="85" cy="85" r="70" fill="none" stroke="#F0E8F1" stroke-width="18"/>
+      <circle cx="85" cy="85" r="70" fill="none" stroke="#F0A23C" stroke-width="18" stroke-dasharray="132 440" transform="rotate(-90 85 85)"/>
+      <circle cx="85" cy="85" r="70" fill="none" stroke="#E85D86" stroke-width="18" stroke-dasharray="66 440" stroke-dashoffset="-132" transform="rotate(-90 85 85)"/>
+      <circle cx="85" cy="85" r="70" fill="none" stroke="#8A5CC9" stroke-width="18" stroke-dasharray="80 440" stroke-dashoffset="-198" transform="rotate(-90 85 85)"/>
+      <text x="85" y="88" text-anchor="middle" font-size="32" font-weight="900" fill="#1D1A22">1 240</text>
+      <text x="85" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#8C8495" letter-spacing="1">KCAL SUR 2 000</text>
+    </svg>
+    <div>
+      <p style="margin-top:0">L'anneau se remplit au fil des repas, coloré par nutriment. Les cartes donnent les grammes du jour face à vos cibles.</p>
+      <div class="macros">
+        <div class="macro"><i style="background:var(--glucides)"></i><b>154 g</b>Glucides</div>
+        <div class="macro"><i style="background:var(--proteines)"></i><b>62 g</b>Protéines</div>
+        <div class="macro"><i style="background:var(--lipides)"></i><b>41 g</b>Lipides</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grille" style="margin-top:16px">
+    <div class="carte">
+      <h2>Objectif personnalisé</h2>
+      <p>Prénom, âge, taille, poids et poids visé : l'objectif du jour est calculé pour vous (formule de Mifflin-St Jeor).</p>
+    </div>
+    <div class="carte">
+      <h2>Courbe de poids</h2>
+      <p>Une pesée quand vous voulez : la courbe montre le chemin parcouru et ce qu'il reste jusqu'à votre objectif.</p>
+    </div>
+    <div class="carte">
+      <h2>Mes assiettes</h2>
+      <p>Un plat déjà mangé ? Reprenez-le d'un geste, avec ses aliments et ses grammes, même sans nouvelle photo.</p>
+    </div>
+    <div class="carte">
+      <h2>Votre mascotte</h2>
+      <p>Fraise, avocat, carotte, brocoli… Dix compagnons souriants au choix, et deux thèmes : Girly ou Sombre.</p>
+    </div>
+  </div>
+
+  <h3>Installer</h3>
+  <div class="carte">
+    <ol class="etapes">
+      <li>Touchez « Télécharger pour Android » depuis votre téléphone.</li>
+      <li>Ouvrez le fichier téléchargé et autorisez l'installation si Android le demande.</li>
+      <li>Au premier lancement, présentez-vous : prénom, poids, objectif, mascotte.</li>
+      <li>Dans le profil, ouvrez les réglages et installez le modèle d'IA (3,7 Go, en Wi-Fi).</li>
+    </ol>
+  </div>
+  <div class="note">Les mises à jour arrivent toutes seules : l'application vérifie ce site et propose la nouvelle version d'un geste.</div>
+
+  <footer>
+    KaloPix · estimations indicatives, qui ne remplacent pas l'avis d'un professionnel de santé.<br>
+    Calories : table CIQUAL 2025 de l'ANSES (licence CC BY 4.0). Modèle : Gemma 4 E4B (Apache 2.0).
+  </footer>
+</main>
+<script>
+  // le bouton pointe sur la dernière version publiée
+  fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(v => {
+    document.getElementById("telecharger").href = "apk/" + v.fichier;
+    const mo = (v.octets / 1048576).toFixed(1).replace(".", ",");
+    document.getElementById("version").textContent = "Version " + v.versionName + " · " + mo + " Mo · Android";
+  }).catch(() => {});
+</script>
+</body>
+</html>
