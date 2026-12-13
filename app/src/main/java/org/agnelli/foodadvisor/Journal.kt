@@ -167,4 +167,12 @@ object Reglages {
 
     fun objectif(c: Context): Int = p(c).getInt("objectif", 2000)
     fun objectif(c: Context, v: Int) = p(c).edit().putInt("objectif", v).apply()
+
+    /** Vrai : les calories du sport s'ajoutent à l'objectif du jour. */
+    fun sportAjoute(c: Context): Boolean = p(c).getBoolean("sport-ajoute", true)
+    fun sportAjoute(c: Context, v: Boolean) = p(c).edit().putBoolean("sport-ajoute", v).apply()
+
+    /** Notification du soir pour les séances prévues sans réponse. */
+    fun rappelSport(c: Context): Boolean = p(c).getBoolean("rappel-sport", false)
+    fun rappelSport(c: Context, v: Boolean) = p(c).edit().putBoolean("rappel-sport", v).apply()
 }

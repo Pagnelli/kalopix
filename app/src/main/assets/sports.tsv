@@ -1,0 +1,148 @@
+code	nom	met	categorie	mots
+1	Pilates	3.0	Bien-être	gainage tapis posture souplesse cours
+2	Pilates sur machine (reformer)	3.5	Bien-être	reformer machine gainage
+3	Yoga doux (hatha)	2.5	Bien-être	hatha relaxation souplesse respiration
+4	Yoga dynamique (vinyasa, ashtanga)	4.0	Bien-être	vinyasa ashtanga power flow
+5	Stretching, étirements	2.3	Bien-être	etirements souplesse assouplissement
+6	Gym douce	2.8	Bien-être	seniors mobilite equilibre cours
+7	Tai-chi	3.0	Bien-être	tai chi taichi equilibre
+8	Qi gong	2.5	Bien-être	qigong energie respiration
+9	Barre au sol	3.5	Bien-être	barre danse renforcement souplesse
+10	Musculation, effort modéré	3.5	Salle de sport	poids halteres machines renforcement salle
+11	Musculation, effort intense	6.0	Salle de sport	poids halteres barre squat developpe force
+12	Renforcement au sol (abdos, gainage)	3.8	Salle de sport	abdos gainage fessiers planche elastiques ballon
+13	Abdos-fessiers (cours)	4.5	Salle de sport	abdominaux fessiers cuisses cours collectif
+14	Body pump (barre et poids, cours)	5.0	Salle de sport	bodypump barre poids cours collectif lesmills
+15	Circuit training	8.0	Salle de sport	circuit ateliers kettlebell stations
+16	CrossFit	8.0	Salle de sport	crossfit wod functional
+17	HIIT, fractionné intense	8.0	Salle de sport	hiit tabata fractionne intervalles burpees
+18	Cours de fitness (aérobic)	6.5	Salle de sport	aerobic fitness cours collectif cardio
+19	Step	7.5	Salle de sport	step marche cours
+20	Zumba	6.5	Salle de sport	zumba danse fitness latino
+21	Elliptique	5.0	Salle de sport	elliptique velo elliptique cardio
+22	Vélo d'appartement, allure modérée	6.0	Salle de sport	velo appartement statique home trainer
+23	Vélo d'appartement, allure soutenue	8.5	Salle de sport	velo appartement statique home trainer intense
+24	Cours de vélo en salle (RPM, biking)	8.5	Salle de sport	rpm biking spinning cycling indoor cours
+25	Rameur, allure modérée	6.0	Salle de sport	rameur aviron indoor
+26	Rameur, allure soutenue	8.5	Salle de sport	rameur aviron indoor intense
+27	Tapis de course, marche rapide	4.5	Salle de sport	tapis marche inclinaison
+28	Tapis de course, course	8.0	Salle de sport	tapis course running
+29	Corde à sauter	10.0	Salle de sport	corde sauter boxe
+30	Stepper, escaliers en salle	7.0	Salle de sport	stepper escaliers marches
+31	Trampoline (cours)	5.5	Salle de sport	trampoline jumping
+32	Aquagym	5.5	Dans l'eau	aquagym piscine eau cours
+33	Aquabike	6.0	Dans l'eau	aquabike velo piscine eau
+34	Aquajogging	6.5	Dans l'eau	aquajogging course piscine eau
+35	Marche aquatique (longe-côte)	5.0	Dans l'eau	longe cote marche mer eau
+36	Natation, loisir tranquille	5.8	Dans l'eau	piscine nage baignade
+37	Natation, brasse	5.3	Dans l'eau	piscine nage brasse
+38	Natation, dos crawlé	4.8	Dans l'eau	piscine nage dos
+39	Natation, crawl modéré	8.3	Dans l'eau	piscine nage crawl longueurs
+40	Natation, crawl rapide	10.0	Dans l'eau	piscine nage crawl entrainement
+41	Natation, papillon	13.8	Dans l'eau	piscine nage papillon
+42	Nage en eau libre	8.0	Dans l'eau	mer lac eau libre
+43	Water-polo	10.0	Dans l'eau	waterpolo piscine ballon equipe
+44	Course à pied, footing (8 km/h)	8.3	Course et marche	courir footing jogging running
+45	Course à pied, 10 km/h	9.8	Course et marche	courir running footing
+46	Course à pied, 12 km/h	11.0	Course et marche	courir running rapide
+47	Course à pied, 14 km/h et plus	12.8	Course et marche	courir running rapide competition
+48	Trail, course nature	9.0	Course et marche	trail chemin montagne nature courir
+49	Marche tranquille	3.0	Course et marche	promenade balade marcher
+50	Marche active	4.3	Course et marche	marcher pas rapide
+51	Marche rapide	5.0	Course et marche	marcher rapide sportive
+52	Marche nordique	4.8	Course et marche	nordique batons marcher
+53	Randonnée	6.0	Course et marche	rando randonnee chemin montagne sac
+54	Randonnée en montagne, avec sac	7.8	Course et marche	rando montagne denivele sac
+55	Promener le chien	3.0	Course et marche	chien promenade balade
+56	Course d'orientation	9.0	Course et marche	orientation carte boussole
+57	Montée d'escaliers	6.0	Course et marche	escaliers marches monter
+58	Vélo, balade (moins de 16 km/h)	4.0	Vélo	velo balade bicyclette promenade
+59	Vélo, allure modérée (16 à 19 km/h)	6.8	Vélo	velo bicyclette route
+60	Vélo, allure sportive (20 à 23 km/h)	8.0	Vélo	velo route cyclisme sportif
+61	Vélo de route, rapide (plus de 23 km/h)	10.0	Vélo	velo route cyclisme rapide course
+62	VTT	8.5	Vélo	vtt velo tout terrain montagne chemin
+63	Vélo à assistance électrique	4.0	Vélo	velo electrique vae assistance
+64	Vélo, trajets du quotidien	6.0	Vélo	velo trajet travail ville
+65	Gravel, cyclotourisme	7.0	Vélo	gravel cyclotourisme velo voyage
+66	Football, loisir	7.0	Sports collectifs	foot football ballon
+67	Football, match en club	10.0	Sports collectifs	foot football match competition
+68	Futsal, foot en salle	8.0	Sports collectifs	futsal foot salle five
+69	Basket-ball	6.5	Sports collectifs	basket ballon panier
+70	Basket-ball, match	8.0	Sports collectifs	basket match competition
+71	Handball	8.0	Sports collectifs	hand handball ballon
+72	Volley-ball, loisir	3.0	Sports collectifs	volley ballon filet
+73	Volley-ball, compétition	6.0	Sports collectifs	volley match competition
+74	Beach-volley	8.0	Sports collectifs	beach volley plage sable
+75	Rugby	8.3	Sports collectifs	rugby ballon ovale
+76	Rugby à toucher	6.3	Sports collectifs	rugby toucher flag
+77	Hockey sur gazon	7.8	Sports collectifs	hockey gazon crosse
+78	Hockey sur glace	8.0	Sports collectifs	hockey glace patin
+79	Baseball, softball	5.0	Sports collectifs	baseball softball batte
+80	Ultimate (frisbee)	8.0	Sports collectifs	ultimate frisbee disque
+81	Tennis, simple	8.0	Raquettes	tennis raquette simple
+82	Tennis, double	6.0	Raquettes	tennis raquette double
+83	Padel	6.0	Raquettes	padel raquette
+84	Badminton, loisir	5.5	Raquettes	badminton volant raquette
+85	Badminton, compétition	7.0	Raquettes	badminton match competition
+86	Squash	7.3	Raquettes	squash raquette
+87	Tennis de table	4.0	Raquettes	ping pong tennis table
+88	Pickleball	4.5	Raquettes	pickleball raquette
+89	Danse de salon, lente (valse, tango)	3.0	Danse	valse tango salon danse
+90	Danse de salon, rapide (rock, salsa)	5.5	Danse	rock salsa bachata swing danse
+91	Danse classique	5.0	Danse	classique ballet danse
+92	Danse moderne, jazz	5.0	Danse	moderne jazz contemporaine danse
+93	Hip-hop	7.0	Danse	hip hop street danse
+94	Danse orientale	3.8	Danse	orientale danse ventre
+95	Danse en ligne, country	4.5	Danse	country ligne danse
+96	Pole dance	5.0	Danse	pole dance barre
+97	Claquettes	4.8	Danse	claquettes danse
+98	Boxe, sac de frappe	5.5	Combat	boxe sac frappe
+99	Boxe, entraînement	7.8	Combat	boxe anglaise entrainement gants
+100	Boxe, combat	12.8	Combat	boxe combat match
+101	Kick-boxing, boxe thaï	10.3	Combat	kickboxing boxe thai muay
+102	Judo	8.0	Combat	judo kimono tatami
+103	Karaté	8.0	Combat	karate kata kimono
+104	Taekwondo	8.0	Combat	taekwondo
+105	Aïkido	5.3	Combat	aikido
+106	Ju-jitsu	8.0	Combat	jujitsu jiu jitsu bresilien
+107	Krav-maga, self-défense	8.0	Combat	krav maga self defense
+108	Escrime	6.0	Combat	escrime epee fleuret sabre
+109	Lutte	6.0	Combat	lutte
+110	Sports de combat libres (MMA)	10.0	Combat	mma combat libre
+111	Ski alpin, tranquille	5.3	Hiver et glisse	ski piste montagne
+112	Ski alpin, sportif	8.0	Hiver et glisse	ski piste montagne sportif
+113	Ski de fond	8.0	Hiver et glisse	ski fond nordique
+114	Ski de randonnée	9.5	Hiver et glisse	ski randonnee peau phoque
+115	Snowboard	5.3	Hiver et glisse	snowboard surf neige
+116	Raquettes à neige	5.3	Hiver et glisse	raquettes neige
+117	Patin à glace	7.0	Hiver et glisse	patin patinoire glace
+118	Luge	7.0	Hiver et glisse	luge neige
+119	Roller	7.0	Hiver et glisse	roller patins rollers
+120	Skateboard	5.0	Hiver et glisse	skate skateboard planche
+121	Trottinette	3.5	Hiver et glisse	trottinette
+122	Aviron	5.8	Eau et voile	aviron bateau rame
+123	Kayak	5.0	Eau et voile	kayak pagaie riviere
+124	Canoë, balade	3.5	Eau et voile	canoe pagaie riviere
+125	Stand up paddle	6.0	Eau et voile	paddle sup planche
+126	Surf	3.0	Eau et voile	surf vague planche
+127	Planche à voile	3.0	Eau et voile	planche voile windsurf
+128	Kitesurf	8.0	Eau et voile	kite kitesurf
+129	Voile	3.0	Eau et voile	voile bateau voilier
+130	Plongée	7.0	Eau et voile	plongee bouteille snorkeling
+131	Ski nautique, wakeboard	6.0	Eau et voile	ski nautique wake
+132	Escalade en salle (bloc)	5.8	Plein air	escalade bloc salle grimpe
+133	Escalade en falaise	8.0	Plein air	escalade falaise voie grimpe
+134	Via ferrata	6.0	Plein air	via ferrata montagne
+135	Accrobranche	5.0	Plein air	accrobranche parcours arbres
+136	Équitation	5.5	Plein air	cheval equitation balade trot galop
+137	Golf, à pied	4.8	Plein air	golf parcours
+138	Golf, en voiturette	3.5	Plein air	golf voiturette
+139	Tir à l'arc	4.3	Plein air	arc tir
+140	Pétanque	2.0	Plein air	petanque boules
+141	Bowling	3.0	Plein air	bowling quilles
+142	Jardinage	3.8	Vie quotidienne	jardin jardinage potager
+143	Tondre la pelouse	5.0	Vie quotidienne	tondeuse pelouse jardin
+144	Bricolage	3.0	Vie quotidienne	bricolage travaux
+145	Ménage énergique	3.8	Vie quotidienne	menage aspirateur nettoyage
+146	Porter des charges, déménager	6.0	Vie quotidienne	demenagement cartons charges
+147	Jouer avec des enfants (actif)	4.0	Vie quotidienne	enfants jeux jouer

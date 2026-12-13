@@ -52,6 +52,10 @@ sealed interface Vue {
     /** « Mes assiettes » : reprendre un plat déjà enregistré. */
     data object Album : Vue
     data object Recettes : Vue
+    /** L'onglet Sport : semaine type, dernières séances, réglages. */
+    data object Sport : Vue
+    /** Saisie d'une séance ou d'un programme. */
+    data class Seance(val fiche: FicheSport) : Vue
 }
 
 class MainActivity : ComponentActivity() {
@@ -82,12 +86,19 @@ class MainActivity : ComponentActivity() {
     /** Saisie au clavier quand la reconnaissance vocale manque, null quand la fenêtre est fermée. */
     private var saisieDictee by mutableStateOf<String?>(null)
     private var etatMaj by mutableStateOf("")
+    private var sportAjoute by mutableStateOf(true)
+    private var rappel by mutableStateOf(false)
+    /** Écran où revenir après la saisie d'une séance. */
+    private var retourSeance: Vue = Vue.Journee
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         palette = palette(Reglages.theme(this))
         mascotte = Mascotte.parId(Reglages.mascotte(this))
         objectif = Reglages.objectif(this)
+        sportAjoute = Reglages.sportAjoute(this)
+        rappel = Reglages.rappelSport(this)
+        RappelSport.programmer(this)
         modeleChoisi = Gemma.parId(Reglages.modele(this))
         ModeleVision.actuel = modeleChoisi
         // la table se lit en tâche de fond dès le lancement : la première recherche est immédiate
@@ -122,6 +133,10 @@ class MainActivity : ComponentActivity() {
                 val dictee = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
                     val phrase = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
                     if (!phrase.isNullOrBlank()) dicter(phrase)
+                }
+                val autorisationNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+                    changerRappel(ok)
+                    if (!ok) dire("Sans l'autorisation des notifications, le rappel du soir ne peut pas s'afficher.")
                 }
                 val lancerScan = { cible: Int ->
                     cibleScan = cible
@@ -170,6 +185,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 val onglet = when (vue) {
+                    Vue.Sport -> Onglet.SPORT
                     Vue.Poids -> Onglet.POIDS
                     Vue.Profil -> Onglet.PROFIL
                     else -> Onglet.JOURNEE
@@ -178,6 +194,7 @@ class MainActivity : ComponentActivity() {
                     if (profil != null) BarreNavigation(onglet) { o ->
                         vue = when (o) {
                             Onglet.JOURNEE -> Vue.Journee
+                            Onglet.SPORT -> Vue.Sport
                             Onglet.POIDS -> Vue.Poids
                             Onglet.PROFIL -> Vue.Profil
                         }
@@ -216,8 +233,27 @@ class MainActivity : ComponentActivity() {
                         val semaine = remember(version, jour) {
                             (6 downTo 0).map { jour.minusDays(it.toLong()) }.map { it to Journal.kcalDuJour(this, it) }
                         }
+                        val seancesJour = remember(version, jour) { Entrainements.duJour(this, jour) }
+                        val maintenant = System.currentTimeMillis()
+                        val estAujourdhui = jour == LocalDate.now()
+                        // aujourd'hui, les séances dont l'heure est passée sont dans la question du haut
+                        val prevuesJour = remember(version, jour) {
+                            Entrainements.prevues(this, jour).filter { !estAujourdhui || it.quand > maintenant }
+                        }
+                        val aConfirmer = remember(version, jour) { if (estAujourdhui) Entrainements.aConfirmer(this) else emptyList() }
+                        val kcalSportJour = if (sportAjoute) seancesJour.filter { it.faite }.sumOf { it.kcal } else 0
+                        val kg = remember(version) { kgPourSport(this) }
                         EcranJournee(
-                            jour = jour, repas = repas, semaine = semaine, objectif = objectif, mascotte = mascotte,
+                            jour = jour, repas = repas, semaine = semaine, objectif = objectif + kcalSportJour, mascotte = mascotte,
+                            kcalSportJour = kcalSportJour,
+                            sport = {
+                                SectionSport(
+                                    seancesJour, prevuesJour, kg,
+                                    surAjouter = { nouvelleSeance(Vue.Journee) },
+                                    surOuvrir = { s -> ouvrirSeance(s, Vue.Journee) },
+                                    surOui = { pv -> repondre(pv, true) },
+                                )
+                            },
                             surJour = { d -> jour = jour.plusDays(d).coerceAtMost(LocalDate.now()) },
                             surPhoto = {
                                 runCatching { prise.launch(Photos.uriPrise(this)) }
@@ -235,11 +271,64 @@ class MainActivity : ComponentActivity() {
                                 maj?.let { v ->
                                     BandeauMiseAJour(v, majProgression) { mettreAJour(v) }
                                 }
+                                CarteConfirmation(
+                                    aConfirmer,
+                                    surOui = { pv -> repondre(pv, true) },
+                                    surNon = { pv -> repondre(pv, false) },
+                                    surAutrement = { pv -> autrement(pv) },
+                                )
                                 if (!modeleInstalle) BandeauModele(remember(tick) { ModeleVision.enTelechargement(this@MainActivity) }, progression, ModeleVision.erreur(this@MainActivity)) {
                                     ModeleVision.telecharger(this@MainActivity); lireEtatModele()
                                 }
                             },
                             bas = bas,
+                        )
+                    }
+                    Vue.Sport -> {
+                        val programmes = remember(version) { Entrainements.programmes(this) }
+                        val recentes = remember(version) {
+                            val depuis = LocalDate.now().minusDays(30)
+                            Entrainements.seances(this).filter { !it.jour.isBefore(depuis) }
+                        }
+                        EcranSport(
+                            programmes = programmes, recentes = recentes, kg = remember(version) { kgPourSport(this) },
+                            mascotte = mascotte, sportAjoute = sportAjoute, rappel = rappel,
+                            surAjouter = { nouvelleSeance(Vue.Sport) },
+                            surProgrammer = {
+                                val h = java.time.LocalTime.now().plusHours(1).withMinute(0)
+                                retourSeance = Vue.Sport
+                                vue = Vue.Seance(FicheSport(quand = LocalDate.now().atTime(h).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), modeProgramme = true))
+                            },
+                            surOuvrirProgramme = { pr ->
+                                retourSeance = Vue.Sport
+                                vue = Vue.Seance(
+                                    FicheSport(
+                                        id = pr.id, sport = pr.sport, quand = pr.moment(LocalDate.now()), minutes = pr.minutes,
+                                        kcal = pr.kcal, jours = pr.jours, modeProgramme = true,
+                                    )
+                                )
+                            },
+                            surOuvrirSeance = { s -> ouvrirSeance(s, Vue.Sport) },
+                            surSportAjoute = { v -> sportAjoute = v; Reglages.sportAjoute(this, v) },
+                            surRappel = { v ->
+                                if (v && android.os.Build.VERSION.SDK_INT >= 33 &&
+                                    checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                                ) autorisationNotif.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                else changerRappel(v)
+                            },
+                            bas = bas,
+                        )
+                    }
+                    is Vue.Seance -> {
+                        val f = v.fiche
+                        val favoris = remember(version) { Entrainements.favoris(this) }
+                        EcranSeance(
+                            initiale = f, favoris = favoris,
+                            chercher = { q -> Sports.chercher(this, q) },
+                            kg = remember(version) { kgPourSport(this) },
+                            surEnregistrer = { fiche -> enregistrerSport(fiche) },
+                            surSupprimer = if (f.id == 0L) null else ({ supprimerSport(f) }),
+                            surRetour = { vue = retourSeance },
                         )
                     }
                     Vue.Poids -> {
@@ -350,11 +439,97 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         lireEtatModele()
+        // une réponse donnée depuis la notification doit apparaître tout de suite
+        version++
         lifecycleScope.launch {
             val v = withContext(Dispatchers.IO) { MiseAJour.verifier(this@MainActivity) }
             if (v?.code != maj?.code) majProgression = null
             maj = v
         }
+    }
+
+    // ============================================================== sport
+
+    private fun changerRappel(v: Boolean) {
+        rappel = v
+        Reglages.rappelSport(this, v)
+        RappelSport.programmer(this)
+        if (v) dire("Rappel activé : chaque soir à 20 h, s'il reste une séance sans réponse.")
+    }
+
+    private fun nouvelleSeance(retour: Vue) {
+        retourSeance = retour
+        val quand = if (jour == LocalDate.now() || retour == Vue.Sport) System.currentTimeMillis()
+        else jour.atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        vue = Vue.Seance(FicheSport(quand = quand))
+    }
+
+    private fun ouvrirSeance(s: Seance, retour: Vue) {
+        retourSeance = retour
+        vue = Vue.Seance(
+            FicheSport(
+                id = s.id, sport = Sports.parCode(this, s.sportCode)?.takeIf { it.nom == s.nom } ?: Sport(s.sportCode, s.nom, s.met),
+                quand = s.quand, minutes = s.minutes, kcal = s.kcal, programme = s.programme,
+            )
+        )
+    }
+
+    /** « Oui, mais autrement » : la séance prévue s'ouvre, déjà remplie, pour changer la durée ou le sport. */
+    private fun autrement(pv: Prevue) {
+        val pr = pv.programme
+        retourSeance = Vue.Journee
+        vue = Vue.Seance(FicheSport(sport = pr.sport, quand = pv.quand, minutes = pr.minutes, kcal = pr.kcal, programme = pr.id))
+    }
+
+    private fun repondre(pv: Prevue, faite: Boolean) {
+        Entrainements.repondre(this, pv, faite)
+        RappelSport.retirer(this, pv)
+        version++
+        if (faite) {
+            val k = Entrainements.duJour(this, pv.jour).firstOrNull { it.programme == pv.programme.id }?.kcal ?: 0
+            dire("Bravo ! ${pv.programme.nom} : $k kcal dépensées.")
+        } else dire("C'est noté. Ce sera pour la prochaine fois !")
+    }
+
+    private fun enregistrerSport(f: FicheSport) {
+        val s = f.sport ?: return
+        val kcal = f.kcal ?: kcalSport(s.met, kgPourSport(this), f.minutes)
+        val t = Instant.ofEpochMilli(f.quand).atZone(ZoneId.systemDefault())
+        val heure = t.hour * 60 + t.minute
+        if (f.modeProgramme) {
+            val ancien = Entrainements.programmes(this).firstOrNull { it.id == f.id }
+            val pr = Programme(
+                ancien?.id ?: Entrainements.nouvelId(), s.code, s.nom, s.met, f.jours, heure, f.minutes, f.kcal,
+                ancien?.debut ?: LocalDate.now(),
+            )
+            Entrainements.enregistrer(this, pr)
+            dire("${s.nom} programmé ${joursTexte(f.jours)} à ${heureMinutes(heure)}.")
+        } else {
+            var programme = f.programme
+            if (f.repeter && f.id == 0L && programme == null) {
+                val pr = Programme(Entrainements.nouvelId(), s.code, s.nom, s.met, f.jours, heure, f.minutes, f.kcal, t.toLocalDate())
+                Entrainements.enregistrer(this, pr)
+                // la séance du jour répond déjà à celle du programme, s'il tombe ce jour-là
+                if (t.dayOfWeek in f.jours) programme = pr.id
+            }
+            Entrainements.enregistrer(
+                this, Seance(if (f.id == 0L) Entrainements.nouvelId() else f.id, f.quand, s.code, s.nom, s.met, f.minutes, kcal, StatutSeance.FAITE, programme)
+            )
+            if (retourSeance == Vue.Journee) jour = t.toLocalDate()
+            dire(if (f.repeter) "Séance enregistrée et programmée ${joursTexte(f.jours)}." else "${s.nom} : $kcal kcal dépensées.")
+        }
+        version++
+        vue = retourSeance
+    }
+
+    private fun supprimerSport(f: FicheSport) {
+        if (f.modeProgramme) {
+            Entrainements.programmes(this).firstOrNull { it.id == f.id }?.let { Entrainements.supprimer(this, it) }
+        } else {
+            Entrainements.seances(this).firstOrNull { it.id == f.id }?.let { Entrainements.supprimer(this, it) }
+        }
+        version++
+        vue = retourSeance
     }
 
     private fun verifierMaj() {
@@ -503,6 +678,7 @@ class MainActivity : ComponentActivity() {
     private fun retour() {
         vue = when (vue) {
             is Vue.Choix -> Vue.Analyse
+            is Vue.Seance -> retourSeance
             Vue.Reglages -> if (profil != null) Vue.Profil else Vue.Journee
             else -> Vue.Journee
         }

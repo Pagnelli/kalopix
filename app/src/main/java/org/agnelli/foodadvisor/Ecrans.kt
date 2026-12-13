@@ -121,6 +121,9 @@ fun EcranJournee(
     prenom: String = "",
     entete: @Composable () -> Unit = {},
     bas: @Composable () -> Unit = {},
+    /** Calories du sport déjà comprises dans [objectif]. */
+    kcalSportJour: Int = 0,
+    sport: @Composable () -> Unit = {},
 ) {
     val p = LocalPalette.current
     val kcal = repas.sumOf { it.kcal }
@@ -156,6 +159,11 @@ fun EcranJournee(
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Anneau(kcal, objectif, glu, pro, lip)
             }
+            if (kcalSportJour > 0) Text(
+                "Objectif du jour : ${entier((objectif - kcalSportJour).toDouble())} kcal + ${kcalSportJour} kcal de sport",
+                color = p.accentFonce, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
             CartesNutriments(glu, pro, lip, objectif)
 
             Carte(Modifier.fillMaxWidth()) {
@@ -196,6 +204,7 @@ fun EcranJournee(
                 }
             }
             TextButton(surSaisie) { Text("Saisir un repas sans photo", color = p.accent, fontWeight = FontWeight.Bold) }
+            sport()
             Spacer(Modifier.height(4.dp))
         }
 

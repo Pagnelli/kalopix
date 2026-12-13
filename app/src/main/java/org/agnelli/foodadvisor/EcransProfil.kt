@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.filled.Person
@@ -70,7 +71,7 @@ private fun nombre(s: String): Double? = s.trim().replace(',', '.').toDoubleOrNu
 
 // ================================================================== menu du bas
 
-enum class Onglet(val nom: String) { JOURNEE("Aujourd'hui"), POIDS("Poids"), PROFIL("Profil") }
+enum class Onglet(val nom: String) { JOURNEE("Aujourd'hui"), SPORT("Sport"), POIDS("Poids"), PROFIL("Profil") }
 
 @Composable
 fun BarreNavigation(actif: Onglet, surOnglet: (Onglet) -> Unit) {
@@ -79,6 +80,7 @@ fun BarreNavigation(actif: Onglet, surOnglet: (Onglet) -> Unit) {
         Onglet.entries.forEach { o ->
             val icone = when (o) {
                 Onglet.JOURNEE -> Icons.Filled.Home
+                Onglet.SPORT -> Icons.Filled.FitnessCenter
                 Onglet.POIDS -> Icons.Filled.MonitorWeight
                 Onglet.PROFIL -> Icons.Filled.Person
             }
