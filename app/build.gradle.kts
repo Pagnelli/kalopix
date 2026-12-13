@@ -21,8 +21,8 @@ android {
         applicationId = "org.agnelli.foodadvisor"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
-        versionName = "0.9"
+        versionCode = 10
+        versionName = "0.10"
         // le téléphone est un arm64 ; les autres architectures doubleraient l'APK pour rien
         ndk { abiFilters += "arm64-v8a" }
     }
