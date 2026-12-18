@@ -20,7 +20,8 @@ Site et téléchargement : <https://kalopix.agnelli.org>
 - **Calories** tirées de la table CIQUAL 2025 de l'ANSES (3 341 aliments), jamais inventées par le modèle.
 - **Code-barres** des produits emballés, par Open Food Facts.
 - **Sport** : près de 150 sports (vos favoris en tête), séances programmées chaque semaine avec une simple
-  question « Êtes-vous bien allé au sport ? », calories ajoutées à l'objectif du jour, rappel du soir au choix.
+  question « Êtes-vous bien allé au sport ? », calories dépensées notées (ajout à l'objectif du jour au choix,
+  éteint par défaut), rappel du soir au choix.
 - **Profil et objectif** calculé (formule de Mifflin-St Jeor) ou fixé à la main ; **pesées** et courbe de poids.
 - **Thèmes** Girly ou Sombre, dix mascottes au choix ; mises à jour proposées automatiquement.
 

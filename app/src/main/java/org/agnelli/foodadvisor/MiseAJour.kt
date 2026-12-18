@@ -61,20 +61,28 @@ object MiseAJour {
     fun telecharger(c: Context, v: Version) {
         val f = fichier(c, v)
         if (f.length() == v.octets && v.octets > 0) return
-        f.delete()
+        // les APK des versions précédentes ne servent plus
+        f.parentFile?.listFiles()?.filter { it.name.endsWith(".apk") }?.forEach { it.delete() }
         val r = DownloadManager.Request(Uri.parse(v.url))
             .setTitle("KaloPix ${v.nom}")
             .setDescription("Mise à jour de l'application")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
             .setDestinationUri(Uri.fromFile(f))
-        prefs(c).edit().putLong("telechargement", gestionnaire(c).enqueue(r)).apply()
+        // l'identifiant du téléchargement est rangé avec sa version : celui d'une version précédente ne compte plus
+        prefs(c).edit().putLong("telechargement", gestionnaire(c).enqueue(r)).putString("telechargement-version", v.nom).apply()
     }
 
-    /** Progression de 0 à 1 ; 1 quand le fichier est complet ; -1 en cas d'échec. */
+    /**
+     * Progression de 0 à 1 ; 1 seulement quand le fichier de CETTE version est complet sur le téléphone ;
+     * -1 en cas d'échec. (Bogue jusqu'à la 0.11 : le téléchargement réussi de la version précédente comptait,
+     * et l'installeur s'ouvrait sur un fichier absent.)
+     */
     fun progression(c: Context, v: Version): Float {
         val f = fichier(c, v)
         if (v.octets > 0 && f.length() == v.octets) return 1f
-        val id = prefs(c).getLong("telechargement", -1L).takeIf { it >= 0 } ?: return 0f
+        val p = prefs(c)
+        if (p.getString("telechargement-version", null) != v.nom) return 0f
+        val id = p.getLong("telechargement", -1L).takeIf { it >= 0 } ?: return 0f
         return runCatching {
             gestionnaire(c).query(DownloadManager.Query().setFilterById(id))?.use { cur ->
                 if (!cur.moveToFirst()) return 0f
@@ -82,11 +90,18 @@ object MiseAJour {
                 val recu = cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
                 when (statut) {
                     DownloadManager.STATUS_FAILED -> -1f
-                    DownloadManager.STATUS_SUCCESSFUL -> 1f
+                    // terminé mais fichier incomplet ou absent : échec, on retéléchargera
+                    DownloadManager.STATUS_SUCCESSFUL -> if (fichierPret(c, v)) 1f else -1f
                     else -> if (v.octets > 0) (recu.toFloat() / v.octets).coerceIn(0f, 0.99f) else 0f
                 }
             } ?: 0f
         }.getOrElse { 0f }
+    }
+
+    /** Le fichier de cette version est-il complet sur le téléphone ? */
+    fun fichierPret(c: Context, v: Version): Boolean {
+        val f = fichier(c, v)
+        return f.isFile && f.length() > 0 && (v.octets <= 0 || f.length() == v.octets)
     }
 
     /**
@@ -101,6 +116,7 @@ object MiseAJour {
             )
             return false
         }
+        if (!fichierPret(c, v)) return false
         val uri = FileProvider.getUriForFile(c, c.packageName + ".fichiers", fichier(c, v))
         c.startActivity(
             Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")

@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity() {
     /** Saisie au clavier quand la reconnaissance vocale manque, null quand la fenêtre est fermée. */
     private var saisieDictee by mutableStateOf<String?>(null)
     private var etatMaj by mutableStateOf("")
-    private var sportAjoute by mutableStateOf(true)
+    private var sportAjoute by mutableStateOf(false)
     private var rappel by mutableStateOf(false)
     /** Écran où revenir après la saisie d'une séance. */
     private var retourSeance: Vue = Vue.Journee
@@ -625,8 +625,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun mettreAJour(v: MiseAJour.Version) {
-        val etat = MiseAJour.progression(this, v)
-        if (etat == 1f) {
+        // installer seulement si le fichier de cette version est complet ; sinon le télécharger
+        if (MiseAJour.fichierPret(this, v)) {
             MiseAJour.installer(this, v)
             majProgression = 1f
         } else {
